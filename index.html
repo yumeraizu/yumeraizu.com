@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="n5V11F88x5kj-uLJjBy1v6PJdqDl_XsugcnMdrm9NFo" />
+<title>유메라이즈 YUMERAIZU | ユメライズ 夢ライズ | 게임·버추얼 엔터테인먼트 크리에이티브 기업</title>
+<meta name="description" content="유메라이즈(YUMERAIZU, YUMERISE)는 게임, 버추얼 엔터테인먼트, 디자인을 만드는 크리에이티브 기업입니다. ユメライズ（夢ライズ／YUMERAIZU）は、ゲーム・バーチャルエンターテインメント・デザインを手がけるクリエイティブ企業。創設者 장윤찬（Jang YoonChan）。">
+<link rel="canonical" href="https://yumeraizu.github.io/yumeraizu/">
+<meta property="og:title" content="유메라이즈 YUMERAIZU | ユメライズ 夢ライズ">
+<meta property="og:description" content="게임, 버추얼 엔터테인먼트, 디자인을 만드는 크리에이티브 기업 유메라이즈(YUMERAIZU). ゲーム・バーチャルエンターテインメント・デザインのクリエイティブ企業 ユメライズ。">
+<meta property="og:url" content="https://yumeraizu.github.io/yumeraizu/">
+<meta property="og:image" content="https://i.postimg.cc/GthLh7xM/IMG-6601.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "YUMERAIZU",
+  "alternateName": ["yumeraizu", "YUMERISE", "yumerise", "유메라이즈", "ユメライズ", "夢ライズ"],
+  "description": "유메라이즈(YUMERAIZU)는 게임, 버추얼 엔터테인먼트, 디자인을 만드는 크리에이티브 기업입니다. ユメライズ（YUMERAIZU）はゲーム・バーチャルエンターテインメント・デザインのクリエイティブ企業です。",
+  "knowsAbout": ["게임", "버추얼 엔터테인먼트", "디자인", "ゲーム", "バーチャルエンターテインメント", "デザイン"],
+  "url": "https://yumeraizu.github.io/yumeraizu/",
+  "logo": "https://i.postimg.cc/GthLh7xM/IMG-6601.png",
+  "email": "support@yumeraizu.kro.kr",
+  "founder": {
+    "@type": "Person",
+    "name": "장윤찬",
+    "alternateName": ["Jang YoonChan", "ジャン・ユンチャン"],
+    "jobTitle": "대표"
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800&family=Cormorant+Garamond:wght@500&family=Noto+Sans+KR:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0A0820;
+    --deep: #3B2A8C;
+    --violet: #6D45E8;
+    --blue: #3D6BFF;
+    --lilac: #E9E1FF;
+    --mist: #F7F4FF;
+    --text: #2B2650;
+    --logo: url(https://i.postimg.cc/GthLh7xM/IMG-6601.png);
+    --grad: linear-gradient(100deg,var(--violet),var(--blue));
+    box-sizing: border-box;
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top,0px);
+    padding-bottom: env(safe-area-inset-bottom,0px);
+  }
+
+  *,*::before,*::after {
+    box-sizing: inherit;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;
+  }
+
+  body {
+    margin: 0;
+    background: var(--mist);
+    color: var(--text);
+    font: 300 16px/1.9 "Noto Sans KR","Noto Sans JP",system-ui,sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,h2,h3 {
+    font-family: Outfit,"Noto Sans KR","Noto Sans JP",sans-serif;
+    margin: 0;
+    line-height: 1.15;
+    color: var(--deep);
+  }
+
+  b,strong {
+    font-weight: 700;
+    color: var(--deep);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .badge {
+    display: block;
+    border-radius: 50%;
+    background: var(--logo) center/cover no-repeat;
+    mix-blend-mode: multiply;
+  }
+
+  /* ===== 상단 메뉴 ===== */
+  nav {
+    position: sticky;
+    top: env(safe-area-inset-top,0px);
+    z-index: 5;
+    background: rgba(247,244,255,.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(109,69,232,.15);
+  }
+
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 64px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 800 18px Outfit,sans-serif;
+    color: var(--deep);
+  }
+
+  .brand .badge {
+    width: 36px;
+    height: 36px;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 26px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    color: var(--deep);
+  }
+
+  nav ul a {
+    opacity: .75;
+    transition: opacity .2s;
+  }
+
+  nav ul a:hover {
+    opacity: 1;
+  }
+
+  /* ===== 언어 전환 버튼 ===== */
+  .lang {
+    display: flex;
+    gap: 6px;
+  }
+
+  .lang button {
+    background: none;
+    border: 1px solid rgba(109,69,232,.4);
+    color: var(--deep);
+    border-radius: 999px;
+    padding: 3px 11px;
+    font: 600 12px Outfit,sans-serif;
+    cursor: pointer;
+  }
+
+  .lang button[aria-pressed=true] {
+    background: var(--grad);
+    border-color: transparent;
+    color: #fff;
+  }
+
+  /* ===== 메인 화면 (로고 + 소개) ===== */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg,#fff 0%,#F1EBFF 45%,#DCCFFF 100%);
+  }
+
+  .hero svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hero .wrap {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    min-height: calc(100vh - 64px);
+    min-height: calc(100svh - 64px);
+    padding-top: 48px;
+    padding-bottom: 150px;
+  }
+
+  .logo-big {
+    width: min(100%,440px);
+    aspect-ratio: 1;
+    justify-self: center;
+    animation: rise 1.4s cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: scale(.9) rotate(-10deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .intro {
+    border-left: 1px solid rgba(109,69,232,.35);
+    padding-left: 32px;
+  }
+
+  .eyebrow {
+    font: 500 13px "Cormorant Garamond",serif;
+    letter-spacing: .4em;
+    color: var(--deep);
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px,7vw,84px);
+    font-weight: 600;
+    letter-spacing: .02em;
+    margin-bottom: 20px;
+  }
+
+  .intro p {
+    margin: 0 0 30px;
+    font-size: 17px;
+  }
+
+  .btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 13px 30px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: transform .2s;
+  }
+
+  .btn.main {
+    background: var(--grad);
+    color: #fff;
+    box-shadow: 0 8px 28px rgba(109,69,232,.35);
+  }
+
+  .btn.line {
+    border: 1.5px solid var(--deep);
+    color: var(--deep);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  /* ===== 구름 · 지구 장식 ===== */
+  .cloud {
+    position: absolute;
+    bottom: 50px;
+    width: 46%;
+    height: 130px;
+    background: radial-gradient(ellipse,rgba(255,255,255,.95),transparent 70%);
+    filter: blur(12px);
+  }
+
+  .cloud.l {
+    left: -8%;
+  }
+
+  .cloud.r {
+    right: -8%;
+  }
+
+  .earth {
+    position: absolute;
+    left: 50%;
+    top: calc(100% - 150px);
+    width: min(1300px,170vw);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 0,#5A47E6 0,#2E2490 14%,#160F5E 45%,#0A0732 100%);
+    box-shadow: 0 -4px 50px 8px rgba(160,130,255,.75),0 -1px 6px 1px rgba(255,255,255,.9),inset 0 5px 14px rgba(215,195,255,.7);
+  }
+
+  .earth::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(ellipse 60% 30% at 50% 0,rgba(210,190,255,.35),transparent);
+  }
+
+  .land {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 18%;
+    animation: spin 90s linear infinite;
+  }
+
+  .land svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  @keyframes spin {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .cloud.l {
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+
+  .cloud.r {
+    animation: drift 22s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes drift {
+    to {
+      transform: translateX(36px);
+    }
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    .land,.cloud {
+      animation: none;
+    }
+  }
+
+  /* ===== 공통 섹션 ===== */
+  section {
+    padding: 112px 0;
+  }
+
+  h2 {
+    font-size: clamp(28px,4.5vw,46px);
+    font-weight: 800;
+    margin-bottom: 28px;
+  }
+
+  /* ===== 회사 소개 ===== */
+  .about {
+    background: #fff;
+  }
+
+  .about .wrap {
+    max-width: 820px;
+  }
+
+  .about p {
+    margin: 0 0 22px;
+    font-size: 17px;
+  }
+
+  .rule {
+    width: 140px;
+    height: 1px;
+    margin: 38px 0;
+    background: linear-gradient(90deg,var(--violet),transparent);
+  }
+
+  .about .stmt {
+    font: 600 clamp(20px,3vw,28px)/1.6 Outfit,"Noto Sans KR","Noto Sans JP",sans-serif;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .stmt strong {
+    color: var(--violet);
+  }
+
+  .tag {
+    font: 500 clamp(11px,1.7vw,15px) "Cormorant Garamond",serif;
+    letter-spacing: .32em;
+    color: var(--deep);
+    margin-top: 26px;
+  }
+
+  /* ===== 대표 ===== */
+  .ceo {
+    background: linear-gradient(180deg,#fff,#EEE7FF);
+  }
+
+  .ceo .wrap {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .ceo img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 20px;
+    display: block;
+    box-shadow: 0 20px 60px rgba(109,69,232,.28);
+  }
+
+  .ceo h3 {
+    font-size: clamp(30px,4vw,44px);
+    font-weight: 800;
+    margin: 6px 0 16px;
+  }
+
+  .ceo .role {
+    color: var(--violet);
+    font-weight: 700;
+  }
+
+  .ceo p {
+    margin: 0;
+    max-width: 34em;
+  }
+
+  /* ===== 문의 ===== */
+  .contact {
+    position: relative;
+    background: radial-gradient(ellipse at 80% 0%,rgba(255,255,255,.25),transparent 55%),var(--grad);
+    text-align: center;
+  }
+
+  .contact h2 {
+    color: #fff;
+  }
+
+  .contact p {
+    margin: 0 auto 34px;
+    max-width: 28em;
+    font-size: 18px;
+    color: #fff;
+    font-weight: 400;
+  }
+
+  .contact .btn {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  /* ===== 대표 경력 ===== */
+  .ceo .cl {
+    margin: 8px 0 4px;
+    font-weight: 700;
+    color: var(--deep);
+  }
+
+  .career {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 34em;
+  }
+
+  .career li {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(109, 69, 232, .15);
+  }
+
+  .career em {
+    flex: none;
+    min-width: 48px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    text-align: center;
+    font: 600 12px Outfit, "Noto Sans KR", "Noto Sans JP", sans-serif;
+    font-style: normal;
+    line-height: 1.7;
+    background: var(--grad);
+    color: #fff;
+  }
+
+  .career em.prev {
+    background: var(--lilac);
+    color: var(--deep);
+  }
+
+  /* ===== 문의 메일 작성 창 ===== */
+  button.btn {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  dialog {
+    width: min(92vw,480px);
+    border: 0;
+    border-radius: 22px;
+    padding: 30px;
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 30px 90px rgba(20,10,80,.45);
+  }
+
+  dialog::backdrop {
+    background: rgba(10,8,32,.6);
+    backdrop-filter: blur(4px);
+  }
+
+  dialog h3 {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+
+  dialog .to {
+    font-size: 14px;
+    color: var(--violet);
+    margin-bottom: 18px;
+  }
+
+  dialog label {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--deep);
+  }
+
+  dialog input,dialog textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 14px;
+    border: 1px solid rgba(109,69,232,.35);
+    border-radius: 12px;
+    background: var(--mist);
+    color: var(--text);
+    font: 400 15px "Noto Sans KR","Noto Sans JP",sans-serif;
+  }
+
+  dialog textarea {
+    min-height: 130px;
+    resize: vertical;
+  }
+
+  dialog input:focus,dialog textarea:focus {
+    outline: 2px solid var(--violet);
+    border-color: transparent;
+  }
+
+  dialog .note {
+    margin: 4px 0 16px;
+    font-size: 12px;
+    opacity: .75;
+  }
+
+  dialog .acts {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  dialog .acts .btn {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  dialog .acts .btn.line {
+    background: none;
+  }
+
+  dialog .x {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: none;
+    border: 0;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--deep);
+    cursor: pointer;
+  }
+
+  /* ===== 푸터 ===== */
+  footer {
+    padding: 36px 0;
+    text-align: center;
+    font-size: 13px;
+    background: var(--ink);
+    color: var(--lilac);
+  }
+
+  /* ===== 반응형 ===== */
+  @media(max-width:820px) {
+    .hero .wrap {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      min-height: 0;
+      padding-top: 36px;
+    }
+    .logo-big {
+      order: -1;
+      width: min(64%,280px);
+    }
+    .intro {
+      padding-left: 20px;
+    }
+    .ceo .wrap {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .ceo img {
+      max-width: 300px;
+    }
+    section {
+      padding: 80px 0;
+    }
+    .earth {
+      top: calc(100% - 120px);
+    }
+  }
+
+  @media(max-width:640px) {
+    nav ul {
+      display: none;
+    }
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    .logo-big {
+      animation: none;
+    }
+    .btn {
+      transition: none;
+    }
+  }
+
+  /* ===== 오프닝: 글자가 그려지는 인트로 =====
+     (op-on: 재생 중 / op-go: 글자 그리기 시작 / op-reveal: 메인 화면 공개) */
+  #opening {
+    display: none;
+  }
+
+  .op-on #opening {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    cursor: pointer;
+    transition: opacity .5s ease, visibility .5s;
+  }
+
+  .op-on #opening::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 40%,#fff 0%,#F1EBFF 55%,#DCCFFF 100%);
+    transition: opacity .55s ease;
+  }
+
+  .op-on #opening.fly::before {
+    opacity: 0;
+  }
+
+  /* 글자가 메인 화면 제목 자리로 날아가는 동안 윤곽선은 사라지고 색은 제목 색으로 바뀜 */
+  .op-fdg {
+    opacity: 0;
+    transition: opacity .6s ease;
+  }
+
+  .op-fd {
+    fill: var(--deep);
+  }
+
+  #opening.fly .op-fdg {
+    opacity: 1;
+  }
+
+  .op-olg {
+    transition: opacity .5s ease;
+  }
+
+  #opening.fly .op-olg {
+    opacity: 0;
+  }
+
+  #opening.fly .op-line {
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+
+  /* 날아와 도착하기 전까지 메인 화면의 제목/작은 문구는 숨겨 둔다 */
+  .op-on:not(.op-landed) .hero h1,
+  .op-on:not(.op-landed) .hero .eyebrow {
+    visibility: hidden;
+  }
+
+  .op-on #opening.out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .op-lock {
+    overflow: hidden;
+  }
+
+  .op-box {
+    position: relative;
+    width: min(90vw,780px);
+    text-align: center;
+  }
+
+  .op-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .op-box text {
+    font-family: Outfit,"Noto Sans KR",sans-serif;
+    font-weight: 600;
+    font-size: 130px;
+    letter-spacing: 2.6px;
+  }
+
+  /* 진행 순서: YUME 윤곽선 → YUME 채움 → RAIZU 윤곽선 → RAIZU 채움(빛줄기가 지나감)
+     (.y = YUME 글자, .r = RAIZU 글자) */
+
+  /* 윤곽선 레이어: 글자 안쪽은 마스크로 가려서 겹친 획의 안쪽 선이 보이지 않는다 */
+  .op-ol tspan {
+    fill: none;
+    stroke: url(#opg);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+  }
+
+  .op-go .op-ol tspan.y {
+    animation: opDraw .7s cubic-bezier(.35,.1,.25,1) calc(var(--i) * .06s) forwards;
+  }
+
+  .op-go .op-ol tspan.r {
+    animation: opDraw .7s cubic-bezier(.35,.1,.25,1) calc((var(--i) - 4) * .06s + .8s) forwards;
+  }
+
+  /* YUME 채움: 페이드 */
+  .op-fa tspan {
+    fill: url(#opg);
+    fill-opacity: 0;
+  }
+
+  .op-go .op-fa tspan.y {
+    animation: opFill .35s ease calc(var(--i) * .06s + .55s) forwards;
+  }
+
+  /* RAIZU 채움: 점이 지나가는 만큼 왼쪽에서 오른쪽으로 드러남 */
+  .op-fb tspan {
+    fill: url(#opg);
+  }
+
+  .op-fb tspan.y {
+    fill-opacity: 0;
+  }
+
+  /* 점이 지나간 자리에 남는 연보라색 곡선 (잔상) */
+  .op-curve {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #op-dot {
+    opacity: 0;
+  }
+
+  .op-line {
+    width: 0;
+    height: 1px;
+    margin: 6px auto 16px;
+    background: var(--grad);
+  }
+
+  .op-go .op-line {
+    animation: opLine .5s ease 2.1s forwards;
+  }
+
+  .op-sub {
+    font: 500 clamp(11px,2.2vw,15px) "Cormorant Garamond",serif;
+    letter-spacing: .4em;
+    color: var(--deep);
+    opacity: 0;
+  }
+
+  .op-go .op-sub {
+    animation: opFade .5s ease 2.15s forwards;
+  }
+
+  @keyframes opDraw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes opFill {
+    to { fill-opacity: 1; }
+  }
+
+  @keyframes opLine {
+    to { width: min(60%,320px); }
+  }
+
+  @keyframes opFade {
+    to { opacity: 1; }
+  }
+
+  /* 오프닝이 끝나기 전에는 메인 로고를 숨겼다가, 공개되는 순간 등장 */
+  .op-on:not(.op-reveal) .logo-big {
+    animation: none;
+    opacity: 0;
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    #opening {
+      display: none !important;
+    }
+  }
+</style>
+<script>
+// 오프닝 재생 여부 결정 (화면이 그려지기 전에 실행)
+(function () {
+  var ONCE_PER_SESSION = false; // true로 바꾸면 방문 한 번에 1회만 재생
+  var root = document.documentElement;
+  try {
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var seen = ONCE_PER_SESSION && sessionStorage.getItem("yr-op");
+    if (!reduce && !seen) root.classList.add("op-on", "op-lock");
+  } catch (e) {
+    root.classList.add("op-on", "op-lock");
+  }
+})();
+</script>
+</head>
+<body>
+<!-- 오프닝 (글자가 그려지는 인트로) -->
+<div id="opening" aria-hidden="true">
+<div class="op-box">
+<svg id="op-svg" viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<defs>
+<linearGradient id="opg" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="900" y2="0"><stop offset="0" stop-color="#6D45E8"/><stop offset="1" stop-color="#3D6BFF"/></linearGradient>
+<filter id="opblur" x="-200%" y="-300%" width="500%" height="700%"><feGaussianBlur stdDeviation="7"/></filter>
+<!-- 글자 안쪽을 가리는 마스크 (윤곽선의 바깥쪽 선만 남김) -->
+<mask id="opm" maskUnits="userSpaceOnUse" x="0" y="0" width="960" height="190">
+<rect width="960" height="190" fill="#fff"/>
+<text class="op-t" x="480" y="140" text-anchor="middle" fill="#000"></text>
+</mask>
+<!-- RAIZU 채움이 드러나는 범위 (점의 위치를 따라 넓어짐) -->
+<mask id="opw" maskUnits="userSpaceOnUse" x="0" y="0" width="960" height="190">
+<rect id="op-wr" x="0" y="0" width="0" height="190" fill="#fff"/>
+</mask>
+</defs>
+<text class="op-t op-fa" x="480" y="140" text-anchor="middle"></text>
+<g mask="url(#opw)"><text class="op-t op-fb" x="480" y="140" text-anchor="middle"></text></g>
+<g class="op-fdg"><text class="op-t op-fd" x="480" y="140" text-anchor="middle"></text></g>
+<g class="op-olg" mask="url(#opm)"><text class="op-t op-ol" x="480" y="140" text-anchor="middle"></text></g>
+<path id="op-path" fill="none" stroke="none"/>
+<path id="op-c1" class="op-curve" stroke="#B79CFF" stroke-width="11" opacity=".3"/>
+<path id="op-c2" class="op-curve" stroke="#B79CFF" stroke-width="4.5" opacity=".95"/>
+<g id="op-dot"><circle r="15" fill="#6D45E8" opacity=".55" filter="url(#opblur)"/><circle r="6.5" fill="#fff" stroke="#6D45E8" stroke-width="2"/></g>
+</svg>
+<div class="op-line"></div>
+<div class="op-sub">DREAMS INTO WORLDS</div>
+</div>
+</div>
+<script>
+// 오프닝 재생: 폰트가 준비되면 시작 → 약 2.4초 뒤 글자가 메인 제목 자리로 이동 (클릭/탭/키 입력으로 건너뛰기)
+(function () {
+  var root = document.documentElement;
+  var op = document.getElementById("opening");
+  if (!op || !root.classList.contains("op-on")) return;
+
+  var done = false, timer = null;
+  var WORD = "YUMERAIZU", SPLIT = 4; // YUME | RAIZU
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("op-svg");
+
+  // 같은 글자를 레이어(마스크/채움/윤곽선)마다 한 글자씩 tspan으로 만든다
+  Array.prototype.forEach.call(svg.querySelectorAll("text.op-t"), function (t) {
+    for (var i = 0; i < WORD.length; i++) {
+      var s = document.createElementNS(NS, "tspan");
+      s.setAttribute("class", i < SPLIT ? "y" : "r");
+      s.style.setProperty("--i", i);
+      s.textContent = WORD.charAt(i);
+      t.appendChild(s);
+    }
+  });
+
+  // RAIZU 글자 위를 곡선(위로 솟았다 아래로 내려가는 S자)으로 지나가는 점
+  // 점이 지나간 자리에는 연보라색 곡선이 남았다가 꼬리부터 사라지고, 점의 x 위치만큼 RAIZU 채움이 드러난다
+  var SWEEP_DELAY = 1000, SWEEP_TIME = 800; // 점이 출발하는 시점 / 지나가는 시간(ms)
+  var TAIL_LAG = 450;                        // 잔상(곡선)이 남아 있는 시간(ms)
+  var dot = document.getElementById("op-dot");
+  var wipe = document.getElementById("op-wr");
+  var path = document.getElementById("op-path");
+  var c1 = document.getElementById("op-c1");
+  var c2 = document.getElementById("op-c2");
+
+  function runDot() {
+    var x0 = 400, x1 = 800;
+    try {
+      x0 = svg.querySelector("text.op-ol").getStartPositionOfChar(SPLIT).x;
+      x1 = svg.querySelector("text.op-ol").getEndPositionOfChar(WORD.length - 1).x;
+    } catch (e) {}
+    var w = x1 - x0, a = x0 - 24, b = x1 + 24, m = (a + b) / 2;
+    // 글자 높이(약 50~140) 위아래를 크게 오가는 곡선 궤적
+    var d = "M" + a + ",120 C" + (a + w * .18) + ",-20 " + (m - w * .12) + ",-20 " + m + ",95 " +
+            "S" + (b - w * .18) + ",215 " + b + ",70";
+    path.setAttribute("d", d);
+    c1.setAttribute("d", d);
+    c2.setAttribute("d", d);
+    var len = path.getTotalLength();
+    var start = null, lastX = 0;
+
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function clamp(t) { return Math.max(0, Math.min(1, t)); }
+
+    function frame(now) {
+      if (skipped) return;
+      if (start === null) start = now;
+      var el = now - start;
+      var head = len * ease(clamp(el / SWEEP_TIME));
+      var tail = len * ease(clamp((el - TAIL_LAG) / SWEEP_TIME));
+      var p = path.getPointAtLength(head);
+      dot.style.opacity = el < SWEEP_TIME ? 1 : 0;
+      dot.setAttribute("transform", "translate(" + p.x + " " + p.y + ")");
+      // 곡선: 꼬리(tail)부터 머리(head)까지만 보이게 한다
+      var vis = Math.max(0, head - tail);
+      [c1, c2].forEach(function (c) {
+        c.style.strokeDasharray = vis + " " + (len * 2);
+        c.style.strokeDashoffset = -tail;
+        c.style.display = vis > .5 ? "" : "none";
+      });
+      lastX = Math.max(lastX, p.x);
+      wipe.setAttribute("width", el < SWEEP_TIME ? lastX : 960);
+      if (el < SWEEP_TIME + TAIL_LAG) requestAnimationFrame(frame);
+      else { c1.style.display = c2.style.display = "none"; }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  var skipped = false, FLY = 650; // FLY: 글자가 메인 제목 자리로 날아가는 시간(ms)
+
+  function textRect(el) {
+    var r = document.createRange();
+    r.selectNodeContents(el);
+    return r.getBoundingClientRect();
+  }
+
+  // 글자의 기준선(baseline) y 좌표: 크기가 없는 inline-block의 아래쪽이 기준선에 놓이는 점을 이용
+  function baselineY(el) {
+    var pr = document.createElement("span");
+    pr.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+    el.appendChild(pr);
+    var y = pr.getBoundingClientRect().bottom;
+    el.removeChild(pr);
+    return y;
+  }
+
+  // moving 요소를 from(가로 중심·기준선) 위치에서 to 위치로 옮기고 글자 폭에 맞춰 확대/축소
+  function moveTo(moving, from, to) {
+    var m = moving.getBoundingClientRect();
+    moving.style.transformOrigin = (from.x - m.left) + "px " + (from.y - m.top) + "px";
+    moving.style.transition = "transform " + FLY + "ms cubic-bezier(.65,0,.25,1)";
+    void moving.offsetWidth;
+    moving.style.transform = "translate(" + (to.x - from.x) + "px," + (to.y - from.y) + "px) scale(" + (to.w / from.w) + ")";
+  }
+
+  function anchor(r, y) { return { x: r.left + r.width / 2, y: y, w: r.width }; }
+
+  function land() {
+    root.classList.add("op-landed");
+    root.classList.remove("op-lock");
+    op.style.display = "none";
+  }
+
+  // fly=true: 오프닝 글자가 메인 화면의 YUMERAIZU / DREAMS INTO WORLDS 자리로 이동
+  // fly=false(건너뛰기 등): 그냥 부드럽게 사라짐
+  function reveal(fly) {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    root.classList.add("op-reveal");
+    try { sessionStorage.setItem("yr-op", "1"); } catch (e) {}
+    var ok = false;
+    if (fly === true) {
+      try {
+        var h1 = document.querySelector(".hero h1");
+        var eb = document.querySelector(".hero .eyebrow");
+        var sub = op.querySelector(".op-sub");
+        var a = svg.querySelector("text.op-ol").getBoundingClientRect();
+        var sr = svg.getBoundingClientRect();
+        var b = textRect(h1), c = textRect(sub), d = textRect(eb);
+        var vh = window.innerHeight;
+        ok = a.width > 0 && b.width > 0 && c.width > 0 && d.width > 0 &&
+             b.bottom > 0 && b.top < vh && d.bottom > 0 && d.top < vh;
+        if (ok) {
+          // 오프닝 글자의 기준선은 SVG 안에서 y=140 (viewBox 높이 190)
+          var from1 = anchor(a, sr.top + 140 * sr.height / 190);
+          var to1 = anchor(b, baselineY(h1));
+          var from2 = anchor(c, baselineY(sub));
+          var to2 = anchor(d, baselineY(eb));
+          op.classList.add("fly");
+          moveTo(svg, from1, to1);
+          moveTo(sub, from2, to2);
+          setTimeout(land, FLY + 30);
+        }
+      } catch (e) { ok = false; }
+    }
+    if (!ok) {
+      skipped = true;
+      root.classList.add("op-landed");
+      root.classList.remove("op-lock");
+      op.classList.add("out");
+      setTimeout(function () { op.style.display = "none"; }, 600);
+    }
+  }
+
+  function start() {
+    if (done || root.classList.contains("op-go")) return;
+    root.classList.add("op-go");
+    setTimeout(runDot, SWEEP_DELAY);
+    timer = setTimeout(function () { reveal(true); }, 2350);
+  }
+
+  // 글꼴(Outfit)이 늦게 로드되며 글자 모양이 바뀌는 것을 방지 (최대 0.7초 대기)
+  if (document.fonts && document.fonts.load) {
+    var wait = new Promise(function (r) { setTimeout(r, 700); });
+    Promise.race([document.fonts.load("600 130px Outfit", "YUMERAIZU"), wait]).then(start, start);
+  } else {
+    start();
+  }
+
+  op.addEventListener("click", function () { reveal(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" || e.key === "Enter" || e.key === " ") reveal(false);
+  });
+  setTimeout(function () { reveal(false); }, 9000); // 안전장치
+})();
+</script>
+<!-- 상단 메뉴 -->
+<nav><div class="wrap">
+<a class="brand" href="#top"><span class="badge" role="img" aria-label="YUMERAIZU logo"></span>YUMERAIZU</a>
+<ul><li><a href="#about" data-k="n1">소개</a></li><li><a href="#ceo" data-k="n2">대표</a></li><li><a href="#contact" data-k="n3">문의</a></li></ul>
+<div class="lang">
+<button data-l="ko" aria-pressed="true">KO</button>
+<button data-l="ja" aria-pressed="false">JA</button>
+<button data-l="en" aria-pressed="false">EN</button>
+</div>
+</div></nav>
+
+<!-- 메인 화면 -->
+<header class="hero" id="top">
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#6D45E8"/><stop offset="1" stop-color="#D9C8FF"/></linearGradient></defs>
+<g fill="none" stroke="url(#g)" stroke-linecap="round">
+<path d="M-40 330C60 120 260 -20 520 -40" stroke-width="46" opacity=".35"/>
+<path d="M-100 420C100 160 520 40 880 90S1180 330 1250 120" stroke-width="1.2" opacity=".6"/>
+<path d="M1250 380C1120 520 980 600 800 660" stroke-width="30" opacity=".3"/>
+<path d="M1000 -20C1100 120 1180 260 1230 420" stroke-width="1.2" opacity=".6"/>
+</g>
+</svg>
+<div class="earth"><div class="land"><svg viewBox="0 0 2000 220" preserveAspectRatio="none" aria-hidden="true">
+<defs><g id="m" fill="rgba(185,160,255,.8)">
+<path d="M60 40C110 20 170 30 200 60C230 90 210 120 190 150C170 185 140 205 120 190C100 170 110 140 90 120C60 100 30 70 60 40Z"/>
+<path d="M330 30C380 15 450 25 470 55C490 85 460 100 450 130C440 165 410 200 385 185C360 170 370 140 350 110C330 85 300 50 330 30Z"/>
+<path d="M540 35C620 10 740 15 810 40C870 62 880 95 840 115C800 135 750 120 720 140C690 160 660 150 640 120C610 100 560 90 540 70C530 55 530 45 540 35Z"/>
+<path d="M860 150C900 135 940 150 945 175C950 200 910 205 880 195C855 185 845 165 860 150Z"/>
+<path d="M260 160C285 150 310 160 305 180C300 198 270 198 260 185Z"/>
+<g fill="#fff" opacity=".9"><circle cx="120" cy="80" r="2.4"/><circle cx="150" cy="110" r="2"/><circle cx="105" cy="140" r="2.2"/><circle cx="390" cy="70" r="2.4"/><circle cx="420" cy="100" r="2"/><circle cx="380" cy="135" r="2.2"/><circle cx="620" cy="55" r="2.2"/><circle cx="690" cy="45" r="2.4"/><circle cx="760" cy="70" r="2"/><circle cx="720" cy="95" r="2.2"/><circle cx="660" cy="110" r="2"/><circle cx="905" cy="170" r="2.2"/></g>
+</g></defs>
+<use href="#m"/><use href="#m" x="1000"/>
+</svg></div></div>
+<div class="cloud l"></div><div class="cloud r"></div>
+<div class="wrap">
+<span class="badge logo-big" role="img" aria-label="YUMERAIZU logo"></span>
+<div class="intro">
+<div class="eyebrow">DREAMS INTO WORLDS</div>
+<h1>YUMERAIZU</h1>
+<p data-k="p1"><b>YUMERAIZU (ユメライズ)</b>는 게임, 버추얼 엔터테인먼트, 디자인 등 다양한 콘텐츠 산업을 아우르며 글로벌 시장을 무대로 새로운 가능성을 만들어가는 크리에이티브 기업입니다.</p>
+<div class="btns"><a class="btn main" href="#about" data-k="b1">회사 소개</a><a class="btn line" href="#contact" data-k="b2">문의하기</a></div>
+</div>
+</div>
+</header>
+
+<!-- 회사 소개 -->
+<section class="about" id="about"><div class="wrap">
+<h2 data-k="ah">우리가 만드는 세계</h2>
+<p data-k="p2">독창적인 아이디어와 다채로운 콘텐츠를 통해 국경과 언어의 장벽을 넘어 전 세계 사람들에게 새로운 경험을 선사하고자 합니다. 게임 속에서 펼쳐지는 무한한 모험, 버추얼 세계에서 만나는 새로운 인연, 그리고 창의적인 디자인과 IP를 통해 만들어지는 특별한 가치까지. 우리는 상상력이 만들어낼 수 있는 모든 가능성에 도전합니다.</p>
+<p data-k="p3">단조로운 일상에 새로운 즐거움을 더하고, 현실을 넘어선 다양한 세계와 경험을 제공하는 것. 나아가 사람들의 기억 속에 오래도록 남을 콘텐츠와 문화를 만들어가는 것이 YUMERAIZU의 목표이자 좌우명입니다.</p>
+<p data-k="p4"><b>YUMERAIZU(ユメライズ, 夢ライズ)</b>라는 이름은 꿈을 뜻하는 <b>YUME(夢)</b>와 떠오르다를 뜻하는 <b>RISE</b>에서 유래했습니다. 꿈이 떠오른다는 의미를 담고 있으며, <b>YUMERISE</b>로도 표기합니다.</p>
+<div class="rule"></div>
+<p class="stmt" data-k="st"><strong>꿈을 상상하는 것을 넘어, 그 꿈을 현실로</strong> 만들어갑니다.</p>
+<div class="tag">YUMERAIZU — DREAMS INTO WORLDS.</div>
+</div></section>
+
+<!-- 대표 -->
+<section class="ceo" id="ceo"><div class="wrap">
+<img src="https://i.postimg.cc/43xPcdCR/IMG-4168.jpg" alt="장윤찬" width="300" height="375" loading="lazy">
+<div>
+<div class="role" data-k="cr">대표</div>
+<h3 data-k="cn">장윤찬</h3>
+<div class="cl" data-k="cl">경력</div>
+<ul class="career">
+<li><em class="now" data-k="now">현</em><span data-k="c1">YUMERAIZU GROUP 설립자</span></li>
+<li><em class="now" data-k="now">현</em><span data-k="c2">YUMERAIZU KR 대표이사</span></li>
+<li><em class="now" data-k="now">현</em><span data-k="c3">YUMERAIZU JP 총괄 이사</span></li>
+<li><em class="prev" data-k="prev">전</em><span data-k="c4">NEXAZ GROUP 총괄 이사</span></li>
+<li><em class="prev" data-k="prev">전</em><span data-k="c5">NEXAZ KR 임원</span></li>
+<li><em class="prev" data-k="prev">전</em><span data-k="c6">PLAXIS GAMES 총괄이사</span></li>
+</ul>
+</div>
+</div></section>
+
+<!-- 문의 -->
+<section class="contact" id="contact"><div class="wrap">
+<h2 data-k="ch">함께 꿈을 현실로</h2>
+<p data-k="cc">제휴·협업·후원 문의는 아래 이메일로 보내주세요.</p>
+<button type="button" class="btn" id="mail-open">support@yumeraizu.kro.kr</button>
+</div></section>
+
+<!-- 문의 메일 작성 창 -->
+<dialog id="mail">
+<form id="mf">
+<button type="button" class="x" id="mail-close" aria-label="close">×</button>
+<h3 data-k="mt">문의 보내기</h3>
+<div class="to">support@yumeraizu.kro.kr</div>
+<label><span data-k="ln">이름</span><input id="mn" required autocomplete="name"></label>
+<label><span data-k="le">회신받을 이메일</span><input id="me" type="email" required autocomplete="email"></label>
+<label><span data-k="lm">문의 내용</span><textarea id="mm" required></textarea></label>
+<p class="note" data-k="nt">버튼을 누르면 메일 작성 화면이 열립니다. 내용을 확인한 뒤 전송해 주세요.</p>
+<div class="acts">
+<button type="button" class="btn main" id="mapp" data-k="bm">메일 앱으로 보내기</button>
+<button type="button" class="btn line" id="mgm" data-k="bg">Gmail로 보내기</button>
+</div>
+</form>
+</dialog>
+
+<!-- 푸터 -->
+<footer>© 2026 YUMERAIZU. All rights reserved.</footer>
+
+<!-- 번역 문구와 언어 전환 -->
+<script>
+// 번역 문구 (한국어는 HTML 본문에 직접 작성되어 있음)
+var T = {
+  "ja": {
+    "n1": "紹介",
+    "n2": "代表",
+    "n3": "お問い合わせ",
+    "b1": "会社紹介",
+    "b2": "お問い合わせ",
+    "p1": "<b>YUMERAIZU（ユメライズ）</b>は、ゲーム、バーチャルエンターテインメント、デザインなど、多様なコンテンツ産業を横断し、グローバル市場を舞台に新たな可能性を切り拓くクリエイティブ企業です。",
+    "ah": "私たちが創る世界",
+    "p2": "独創的なアイデアと多彩なコンテンツを通じて、国境や言語の壁を越え、世界中の人々に新しい体験を届けたいと考えています。ゲームの中で広がる無限の冒険、バーチャルの世界で出会う新しいご縁、そして創造的なデザインやIPから生まれる特別な価値まで。私たちは、想像力が生み出せるあらゆる可能性に挑戦します。",
+    "p3": "単調な日常に新しい楽しさを加え、現実を超えたさまざまな世界と体験を届けること。さらに、人々の記憶に長く残るコンテンツと文化を築いていくことが、YUMERAIZUの目標であり、信条です。",
+    "p4": "<b>YUMERAIZU（ユメライズ／夢ライズ）</b>という名前は、「夢」を意味する<b>YUME</b>と、「昇る」を意味する<b>RISE</b>に由来します。夢が昇る、という想いが込められており、<b>YUMERISE</b>とも表記します。",
+    "st": "<strong>夢を思い描くだけでなく、その夢を現実に</strong>変えていきます。",
+    "cr": "代表",
+    "cn": "ジャン・ユンチャン",
+    "ch": "一緒に夢を現実へ",
+    "cc": "提携・コラボ・ご支援のお問い合わせは下記のメールまでお送りください。",
+    "mt": "お問い合わせを送る",
+    "ln": "お名前",
+    "le": "返信用メールアドレス",
+    "lm": "お問い合わせ内容",
+    "nt": "ボタンを押すとメール作成画面が開きます。内容を確認して送信してください。",
+    "bm": "メールアプリで送る",
+    "bg": "Gmailで送る",
+    "now": "現",
+    "prev": "前",
+    "cl": "経歴",
+    "c1": "YUMERAIZU GROUP 創設者",
+    "c2": "YUMERAIZU KR 代表取締役",
+    "c3": "YUMERAIZU JP 統括取締役",
+    "c4": "NEXAZ GROUP 統括取締役",
+    "c5": "NEXAZ KR 役員",
+    "c6": "PLAXIS GAMES 統括取締役"
+  },
+  "en": {
+    "n1": "About",
+    "n2": "CEO",
+    "n3": "Contact",
+    "b1": "About us",
+    "b2": "Contact us",
+    "p1": "<b>YUMERAIZU (ユメライズ)</b> is a creative company spanning games, virtual entertainment, design and more, creating new possibilities on the global stage.",
+    "ah": "The worlds we create",
+    "p2": "Through original ideas and diverse content, we want to break down barriers of borders and language and offer new experiences to people around the world. From limitless adventures inside games, to new connections in virtual worlds, to the special value created through inventive design and IP, we take on every possibility imagination can create.",
+    "p3": "Our goal and our motto is to add new joy to everyday routines, offer worlds and experiences beyond reality, and go on to build content and culture that stays in people’s memories for a long time.",
+    "p4": "<b>YUMERAIZU (ユメライズ / 夢ライズ)</b> comes from <b>YUME</b> (夢, “dream” in Japanese) and <b>RISE</b>. It carries the idea of a dream rising, and is also written <b>YUMERISE</b>.",
+    "st": "<strong>We go beyond imagining dreams — we turn them into reality.</strong>",
+    "cr": "CEO",
+    "cn": "Jang YoonChan",
+    "ch": "Let’s turn dreams into reality together",
+    "cc": "For partnerships, collaborations, or sponsorship, email us below.",
+    "mt": "Send a message",
+    "ln": "Name",
+    "le": "Your email",
+    "lm": "Message",
+    "nt": "This opens a ready-to-send email. Review it, then hit send.",
+    "bm": "Send with mail app",
+    "bg": "Send with Gmail",
+    "now": "Now",
+    "prev": "Prev",
+    "cl": "Career",
+    "c1": "Founder, YUMERAIZU GROUP",
+    "c2": "Representative Director, YUMERAIZU KR",
+    "c3": "General Director, YUMERAIZU JP",
+    "c4": "General Director, NEXAZ GROUP",
+    "c5": "Executive, NEXAZ KR",
+    "c6": "General Director, PLAXIS GAMES"
+  }
+};
+
+var els = document.querySelectorAll("[data-k]");
+var btns = document.querySelectorAll("[data-l]");
+
+// 언어별 탭 제목
+var TITLES = {
+  ko: "유메라이즈 YUMERAIZU | ユメライズ 夢ライズ | 게임·버추얼 엔터테인먼트 크리에이티브 기업",
+  ja: "ユメライズ YUMERAIZU | 유메라이즈 夢ライズ | ゲーム・バーチャルエンターテインメント",
+  en: "YUMERAIZU (유메라이즈 / ユメライズ) | Games, Virtual Entertainment & Design"
+};
+
+// 한국어 원문을 저장해 두었다가 KO 버튼을 누르면 복원
+els.forEach(function (e) {
+  e.dataset.ko = e.innerHTML;
+});
+
+function setLang(l) {
+  document.documentElement.lang = l;
+  document.title = TITLES[l];
+  els.forEach(function (e) {
+    e.innerHTML = l === "ko" ? e.dataset.ko : T[l][e.dataset.k];
+  });
+  document.querySelector(".ceo img").alt = T[l] ? T[l].cn : "장윤찬";
+  btns.forEach(function (b) {
+    b.setAttribute("aria-pressed", b.dataset.l === l);
+  });
+  try { localStorage.setItem("yr-lang", l); } catch (e) {}
+}
+
+btns.forEach(function (b) {
+  b.addEventListener("click", function () { setLang(b.dataset.l); });
+});
+
+// 기본 언어는 한국어 (방문자가 직접 고른 언어가 저장되어 있으면 그 언어 사용)
+var saved = null;
+try { saved = localStorage.getItem("yr-lang"); } catch (e) {}
+var start = saved || "ko";
+if (start !== "ko") setLang(start);
+// 문의 메일 작성 창
+var TO = "support@yumeraizu.kro.kr";
+var dlg = document.getElementById("mail");
+var form = document.getElementById("mf");
+
+document.getElementById("mail-open").addEventListener("click", function () {
+  if (dlg.showModal) dlg.showModal();
+  else location.href = "mailto:" + TO;
+});
+document.getElementById("mail-close").addEventListener("click", function () {
+  dlg.close();
+});
+
+// 입력 내용으로 제목과 본문 만들기
+function draft() {
+  var n = document.getElementById("mn").value.trim();
+  var e = document.getElementById("me").value.trim();
+  var m = document.getElementById("mm").value.trim();
+  return {
+    subject: "[YUMERAIZU] Inquiry from " + n,
+    body: m + "\n\n---\n" + n + " (" + e + ")"
+  };
+}
+
+// 기본 메일 앱으로 보내기
+document.getElementById("mapp").addEventListener("click", function () {
+  if (!form.reportValidity()) return;
+  var d = draft();
+  location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(d.subject) + "&body=" + encodeURIComponent(d.body);
+});
+
+// Gmail 작성 화면으로 보내기
+document.getElementById("mgm").addEventListener("click", function () {
+  if (!form.reportValidity()) return;
+  var d = draft();
+  window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + TO + "&su=" + encodeURIComponent(d.subject) + "&body=" + encodeURIComponent(d.body), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
