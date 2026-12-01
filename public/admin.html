@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>뉴스 관리 | YUMERAIZU</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.adm{max-width:860px;margin:0 auto;padding:40px 20px 90px}
+.adm h1{font-size:clamp(26px,4vw,36px);font-weight:800;margin-bottom:6px}
+.adm .sub{margin:0 0 26px;font-size:14px}
+.adm .sub a{color:var(--violet);font-weight:700}
+.card{background:#fff;border:1px solid rgba(109,69,232,.18);border-radius:16px;padding:22px;margin-bottom:30px}
+.card h2{font-size:20px;margin:0 0 14px}
+.card .lang{margin-bottom:14px}
+.card label{display:block;font-weight:700;font-size:14px;color:var(--deep);margin:12px 0 4px}
+.card input,.card textarea{width:100%;font:400 16px/1.6 "Noto Sans KR",sans-serif;padding:10px 12px;border:1px solid rgba(109,69,232,.3);border-radius:10px;background:#fff;color:var(--text)}
+.card textarea{min-height:180px;resize:vertical}
+.hint{font-size:13px;margin:8px 0 0}
+.acts{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.acts .btn{border:0;cursor:pointer;font-family:inherit}
+.acts .btn.line{background:none;border:1.5px solid var(--deep)}
+#msg{font-size:14px;font-weight:700}
+.row{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(109,69,232,.15)}
+.row .t{flex:1;min-width:0}
+.row time{font:600 12px Outfit,sans-serif;color:var(--violet)}
+.row b{display:block;overflow-wrap:anywhere}
+.row button{flex:none;font:700 13px "Noto Sans KR",sans-serif;padding:5px 12px;border-radius:999px;border:1px solid rgba(109,69,232,.4);background:#fff;color:var(--deep);cursor:pointer}
+.row button.del{color:#c0392b;border-color:rgba(192,57,43,.4)}
+</style>
+</head>
+<body>
+<main class="adm">
+<h1>뉴스 관리</h1>
+<p class="sub">여기서 올린 글은 바로 <a href="/" target="_blank">홈</a>과 <a href="/news.html" target="_blank">뉴스</a>에 반영됩니다.</p>
+
+<section class="card" id="formcard">
+<h2 id="ftitle">새 글 쓰기</h2>
+<div class="lang" role="tablist">
+<button type="button" data-t="ko" aria-pressed="true">KO</button>
+<button type="button" data-t="ja" aria-pressed="false">JA</button>
+<button type="button" data-t="en" aria-pressed="false">EN</button>
+</div>
+<div data-p="ko">
+<label for="f_title">제목 (한국어, 필수)</label><input id="f_title" maxlength="200">
+<label for="f_body">본문 (한국어, 필수)</label><textarea id="f_body"></textarea>
+</div>
+<div data-p="ja" hidden>
+<label for="f_title_ja">タイトル (일본어, 선택)</label><input id="f_title_ja" maxlength="200">
+<label for="f_body_ja">本文 (일본어, 선택)</label><textarea id="f_body_ja"></textarea>
+</div>
+<div data-p="en" hidden>
+<label for="f_title_en">Title (영어, 선택)</label><input id="f_title_en" maxlength="200">
+<label for="f_body_en">Body (영어, 선택)</label><textarea id="f_body_en"></textarea>
+</div>
+<p class="hint">일본어·영어를 비워두면 해당 언어 방문자에게는 한국어가 보입니다.</p>
+<div class="acts">
+<button type="button" class="btn main" id="save">게시</button>
+<button type="button" class="btn line" id="cancel" hidden>수정 취소</button>
+<span id="msg" role="status"></span>
+</div>
+</section>
+
+<h2 style="font-size:22px">올린 글</h2>
+<div id="rows"></div>
+</main>
+
+<script>
+(function () {
+  var API = "/api/admin/news";
+  var F = ["title", "body", "title_ja", "body_ja", "title_en", "body_en"];
+  var $ = function (i) { return document.getElementById(i); };
+  var editing = null, items = [];
+  var tabs = document.querySelectorAll("[data-t]"), panes = document.querySelectorAll("[data-p]");
+
+  function tab(t) {
+    tabs.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.t === t); });
+    panes.forEach(function (p) { p.hidden = p.dataset.p !== t; });
+  }
+  tabs.forEach(function (b) { b.onclick = function () { tab(b.dataset.t); }; });
+
+  function msg(t, bad) { var m = $("msg"); m.textContent = t; m.style.color = bad ? "#c0392b" : "var(--deep)"; }
+
+  function api(method, qs, data) {
+    return fetch(API + (qs || ""), {
+      method: method,
+      headers: { "Content-Type": "application/json" },
+      body: data ? JSON.stringify(data) : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error(r.status === 401 ? "인증이 필요합니다 (Access 설정 확인)" : (j.error || r.status));
+        return j;
+      });
+    });
+  }
+
+  function reset() {
+    editing = null;
+    F.forEach(function (f) { $("f_" + f).value = ""; });
+    $("ftitle").textContent = "새 글 쓰기";
+    $("save").textContent = "게시";
+    $("cancel").hidden = true;
+    tab("ko");
+  }
+
+  function load() {
+    fetch("/api/news?limit=200").then(function (r) { return r.json(); }).then(function (d) {
+      items = d;
+      var box = $("rows");
+      box.textContent = "";
+      if (!d.length) { box.textContent = "아직 올린 글이 없습니다."; return; }
+      d.forEach(function (it) {
+        var row = document.createElement("div"); row.className = "row";
+        var t = document.createElement("div"); t.className = "t";
+        var tm = document.createElement("time"); tm.textContent = String(it.created_at).slice(0, 10);
+        var b = document.createElement("b"); b.textContent = it.title;
+        t.appendChild(tm); t.appendChild(b);
+        var e = document.createElement("button"); e.textContent = "수정";
+        e.onclick = function () {
+          editing = it.id;
+          F.forEach(function (f) { $("f_" + f).value = it[f] || ""; });
+          $("ftitle").textContent = "글 수정";
+          $("save").textContent = "수정 저장";
+          $("cancel").hidden = false;
+          tab("ko");
+          $("formcard").scrollIntoView({ behavior: "smooth" });
+        };
+        var x = document.createElement("button"); x.className = "del"; x.textContent = "삭제";
+        x.onclick = function () {
+          if (!confirm("이 글을 삭제할까요?\n" + it.title)) return;
+          api("DELETE", "?id=" + it.id).then(function () { msg("삭제했습니다."); if (editing === it.id) reset(); load(); })
+            .catch(function (er) { msg(er.message, true); });
+        };
+        row.appendChild(t); row.appendChild(e); row.appendChild(x);
+        box.appendChild(row);
+      });
+    }).catch(function () { $("rows").textContent = "목록을 불러오지 못했습니다."; });
+  }
+
+  $("save").onclick = function () {
+    var data = {};
+    F.forEach(function (f) { data[f] = $("f_" + f).value; });
+    if (!data.title.trim() || !data.body.trim()) { tab("ko"); msg("한국어 제목과 본문은 꼭 필요합니다.", true); return; }
+    msg("저장 중…");
+    var req = editing ? api("PUT", "?id=" + editing, data) : api("POST", "", data);
+    req.then(function () { msg(editing ? "수정했습니다." : "게시했습니다."); reset(); load(); })
+       .catch(function (er) { msg(er.message, true); });
+  };
+  $("cancel").onclick = function () { reset(); msg(""); };
+
+  load();
+})();
+</script>
+</body>
+</html>
