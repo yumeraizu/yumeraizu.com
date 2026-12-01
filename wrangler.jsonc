@@ -1,6 +1,6 @@
 {
   // name은 Cloudflare에 이미 만든 Worker 이름과 똑같이 맞추세요
-  "name": "yumeraizu",
+  "name": "yumeraizu-com",
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
   // workers.dev 주소로는 접속 못 하게 막음 (관리자 API가 Access 보호 밖으로 노출되는 것을 방지)
@@ -15,7 +15,7 @@
     {
       "binding": "DB",
       "database_name": "yumeraizu-news",
-      "database_id": "여기에_D1_Database_ID_붙여넣기"
+      "database_id": "f58f3e8a-29d8-4068-a143-3cd3bfe9b210"
     }
   ]
 }
