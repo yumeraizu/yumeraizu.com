@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS news;
+CREATE TABLE news (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  body TEXT NOT NULL,
+  title_ja TEXT DEFAULT '',
+  body_ja TEXT DEFAULT '',
+  title_en TEXT DEFAULT '',
+  body_en TEXT DEFAULT '',
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
