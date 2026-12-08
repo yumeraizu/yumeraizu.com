@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>중2 역사 퀴즈·플래시카드</title>
+<meta name="claude:search" content="중학교 2학년 역사 2학기 정리 노트 1~31번을 외우는 학습 앱. 플래시카드를 탭해 뒤집고, 1번부터 순서대로 또는 무작위로 객관식 퀴즈를 풀 수 있으며 20번과 24번은 서술형 자가 채점이다. 헷갈리는 카드 표시와 섞기를 지원하고 휴대폰 화면에 맞춘 단순한 카드 형태다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f1;--fg:#1d1d1b;--mut:#6b6a64;--card:#fff;--bd:#dcdad2;--ac:#2f5d9e;--acbg:#e5edf8;--ok:#1f7a4d;--okbg:#e0f3e8;--no:#b3392e;--nobg:#fbe5e2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181a;--fg:#ecebe6;--mut:#a09f98;--card:#222326;--bd:#3a3b3f;--ac:#8fb4ec;--acbg:#26344a;--ok:#6fd1a0;--okbg:#1d3a2b;--no:#f19a90;--nobg:#442523;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17181a;--fg:#ecebe6;--mut:#a09f98;--card:#222326;--bd:#3a3b3f;--ac:#8fb4ec;--acbg:#26344a;--ok:#6fd1a0;--okbg:#1d3a2b;--no:#f19a90;--nobg:#442523;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:19px;margin:4px 0 12px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab,.btn,.opt{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 14px;cursor:pointer}
+.tab{flex:1;font-weight:600}
+.tab.on,.btn.on{background:var(--acbg);border-color:var(--ac);color:var(--ac)}
+.meta{color:var(--mut);font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;min-height:260px;padding:20px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;margin-bottom:12px}
+.card.flip{border-color:var(--ac);background:var(--acbg)}
+.num{color:var(--ac);font-weight:700;margin-bottom:8px}
+.txt{font-size:19px;line-height:1.6;word-break:keep-all}
+.hint{color:var(--mut);font-size:13px;margin-top:14px}
+.row{display:flex;gap:8px;margin-bottom:8px}
+.row .btn{flex:1}
+.wide{width:100%}
+.q{font-size:18px;font-weight:600;margin:6px 0 14px;word-break:keep-all}
+.opt{display:block;width:100%;text-align:left;margin-bottom:8px;font-size:15px;word-break:keep-all}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no)}
+.ans{background:var(--okbg);border:1px solid var(--ok);border-radius:12px;padding:14px;margin:10px 0}
+.res{text-align:center;padding:30px 0}
+.big{font-size:44px;font-weight:700;color:var(--ac)}
+.empty{color:var(--mut);text-align:center;padding:40px 0 16px}
+.fb{font-weight:700;margin:8px 0}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+</style>
+</head>
+<body>
+<main>
+<h1>중2 역사 2학기 정리 노트</h1>
+<div class="tabs"><button class="tab on" data-m="quiz">퀴즈</button><button class="tab" data-m="card">플래시카드</button></div>
+<div id="app"></div>
+</main>
+<script>
+const D=[
+[1,"종교 개혁: 루터와 칼뱅의 주장은?","루터: 95개조 반박문으로 면벌부 판매 비판, 오직 신앙과 신의 은총으로만 구원 / 칼뱅: 구원은 미리 정해져 있다는 예정설"],
+[2,"재정·군사 국가 중 프랑스의 특징은?","루이 14세의 왕권신수설, 콜베르의 중상주의(관세 높여 수입 억제), 신분제 의회 소집 X, 농민에게 막대한 세금으로 전쟁 재정·상비군 마련 → 재정난·농민 불만이 프랑스 혁명의 계기"],
+[3,"영국 혁명의 특징은?","청교도 혁명: 의회의 권리 청원 → 찰스 1세 의회 해산 → 크롬웰의 의회파 승리, 찰스 1세 처형 후 공화정 / 명예혁명(1688): 의회가 제임스 2세를 몰아내고 메리·윌리엄 추대, 권리 장전(1689)으로 입헌 군주제 기초"],
+[4,"미국 독립 혁명의 전개 과정은?","보스턴 차 사건(1773, 대표 없는 곳에 과세 불가) → 독립 선언문(1776, 평등·생명·자유·행복 추구권) → 합중국 수립, 워싱턴 초대 대통령(1789), 세계 최초의 민주 공화국"],
+[5,"프랑스 혁명의 전개 과정은?","①삼부회 소집(머릿수 투표 거부) ②국민 의회(테니스 코트 서약, 바스티유 습격, 봉건제 폐지, 인권 선언) ③입법 의회(1791) ④국민 공회(공화정 선포, 루이 16세 처형, 공포 정치) ⑤총재 정부(1795) ⑥나폴레옹 집권(1799)"],
+[6,"제3신분의 특징은?","평민 약 98%, 면세 특권 없이 세금 대부분 부담, 정치적 권리 없음, 계몽사상·미국 혁명 영향, 머릿수 투표 거부되자(신분별 투표) 독자적으로 국민 의회 구성"],
+[7,"인권 선언의 특징은?","국민 의회가 봉건제 폐지 후 발표(1789), 자유·평등·국민 주권·재산권·저항권 명시 → 근대 민주주의의 기본 원리, 주권은 국민에게 있다"],
+[8,"프랑스 혁명을 정리하면?","배경: 제3신분(98%)만 무거운 세금을 내고 정치 권리가 없는 구제도 + 계몽사상·미국 혁명 / 핵심: 시민과 민중이 봉건제를 무너뜨리고 자유·평등·공화정을 세웠으나 급진적 공포 정치와 혼란 끝에 나폴레옹이 정권을 잡으며 종결"],
+[9,"나폴레옹 시대를 정리하면?","총재 정부 혼란 → 나폴레옹 쿠데타, 나폴레옹 법전(1804: 개인의 자유·법 앞의 평등), 국민 투표로 황제 즉위, 영국을 굴복시키려 대륙 봉쇄령, 러시아 원정 실패로 몰락, 민족주의 의식 성장"],
+[10,"빈 체제의 특징은?","나폴레옹 몰락 후 빈 회의(메테르니히 주도, 1814~15): 영토·지배권을 프랑스 혁명 이전으로 되돌리기로 합의, 자유주의·민족주의 탄압 → 7월·2월 혁명 영향, 메테르니히 추방으로 붕괴"],
+[11,"프랑스 7월 혁명과 2월 혁명의 특징은?","7월 혁명(1830): 샤를 10세 축출, 입헌 군주제 수립 / 2월 혁명(1848): 왕정 폐지, 공화정 수립 → 유럽 확산, 메테르니히 추방, 빈 체제 붕괴"],
+[12,"영국 자유주의 운동을 정리하면?","점진적 개혁, 1832 제1차 선거법 개정(중산 계급에게 선거권), 차티스트 운동(노동자, 인민헌장·보통 선거)은 탄압으로 실패했으나 이후 선거법 개정에 영향"],
+[13,"이탈리아와 독일의 통일을 정리하면?","이탈리아: 오스트리아 간섭, 카부르(중북부 통합)·가리발디(남부 점령), 1861 왕국 / 독일: 프로이센 관세 동맹, 비스마르크 철혈 정책 → 오스트리아·프랑스 격파, 1871 빌헬름 1세 황제 즉위"],
+[14,"미국의 남북 전쟁을 정리하면?","남부: 노예 이용 목화 대농장, 노예제 찬성 / 북부: 공업, 노예제 확대 반대 → 링컨 당선 후 남부 탈퇴, 전쟁(1861~65), 노예 해방 선언(1863)으로 국제 여론 지지, 북부 승리"],
+[15,"라틴아메리카의 독립운동가는?","볼리바르: 콜롬비아 공화국 수립 → 페루 해방 후 볼리비아 공화국 수립 / 산마르틴: 아르헨티나 독립 이끌고 칠레 해방 후 페루로 진격"],
+[16,"제국주의의 특징은?","제국주의(팽창 정책)=식민지 확보, 사회 진화론(약소국 지배는 당연), 인종주의(백인종 우월, 문명화는 의무이자 은혜) → 침략 정당화 / 반박: 모든 인종과 민족은 평등"],
+[17,"제국주의 열강의 아프리카 침탈은?","영국 종단 정책(카이로↔케이프타운) vs 프랑스 횡단 정책(알제리↔마다가스카르) → 파쇼다 사건(1898), 베를린 회의(1884) 선점권 합의, 라이베리아·에티오피아 제외 모두 식민지"],
+[18,"제국주의 열강의 아시아·태평양 침탈은?","영국(인도·미얀마, 오스트레일리아·뉴질랜드), 프랑스(인도차이나), 네덜란드(인도네시아), 독일(마셜·캐롤라인), 미국(하와이·필리핀·괌), 중국은 열강이 이권 침탈·정치 간섭, 20세기 초 대부분 지배"],
+[19,"플라시 전투와 세포이 항쟁의 의의는?","플라시 전투(1757): 영국이 프랑스 격파, 벵골 지배 / 영국 수탈: 아편·면화 재배 강요, 인도 면직업 몰락, 종교 갈등 부추김 / 세포이 항쟁(1857) 실패 → 무굴 제국 황제 폐위, 인도 제국(1877)"],
+[20,"[주관식 4점] 벵골 분할령의 의도와 인도 국민 회의의 반영 운동은?","인도 국민 회의(1885): 초기엔 영국 지배 인정 / 벵골 분할령(1905): 서벵골(힌두)·동벵골(이슬람)로 나눠 분열 부추김 / 반영 운동: 영국 상품 배척, 스와라지(자치), 스와데시(국산품 애용), 국민 교육"],
+[21,"아편 전쟁과 난징 조약을 정리하면?","난징 조약(1842, 제1차 아편 전쟁 패배, 최초의 불평등 조약): ①상하이 등 5개 항구 개항·홍콩 할양 ②치외 법권 ③공행 폐지 ④배상금 1,200만 달러"],
+[22,"중국의 근대화 운동은?","태평천국(홍수전): 만주족 축출·한족 국가, 토지 균등 분배·남녀평등 / 양무운동(이홍장): 중국 제도 유지, 서양 기술만 수용 / 변법자강(캉유웨이): 의회·입헌 군주제·상공업 육성, 메이지 유신 본받음"],
+[23,"의화단 운동과 신해혁명의 특징은?","의화단(1899): 반외세, 청을 도와 서양 세력을 쫓아내자, 8개국 연합군에 진압, 신축 조약·배상금 / 신해혁명(1911): 우창 신식 군대 봉기 → 쑨원 임시 대총통, 중화민국(1912), 위안스카이는 청을 배신하고 황제 즉위 시도"],
+[24,"[주관식 6점] 쑨원의 삼민주의를 정리하면?","민족주의: 만주족의 청을 몰아내고 한족 국가 수립 / 민권주의: 황제 지배가 아닌 공화제 국가 수립 / 민생주의: 토지 균등 분배 등 제도 개혁으로 생활 안정 → 신해혁명·중화민국의 이념적 기반"],
+[25,"메이지 유신의 특징은?","미국의 강요로 개항 → 막부 타도, 메이지 천황 정권(1868) / ①다이묘 영지 폐지·현 설치 ②유학생·이와쿠라 사절단 파견 ③서양식 교육·과학 기술 수용 ④천황의 절대 권력을 인정하는 일본 제국 헌법(1889), 의회"],
+[26,"청일 전쟁과 시모노세키 조약의 특징은?","조선 지배권 두고 일본 vs 청, 일본 승리 → 시모노세키 조약: 배상금 2억 냥·랴오둥반도·타이완, 조선 자주국 확인 / 일본: 군비 확충·야하타 제철소 등 산업화 / 청: 국력 약화·열강 침탈 심화 / 조선: 청 간섭 벗어나나 일본 간섭 본격화"],
+[27,"1차 세계 대전을 정리하면?","참호전(비위생, 전염병), 신무기(기관총·탱크·잠수함·독가스, 막대한 인명 피해), 독일의 무제한 잠수함 작전(루시타니아호 침몰 1915) → 미국 참전, 총력전(여성도 간호병·공장 노동)"],
+[28,"베르사유 조약의 특징은?","파리 강화 회의(1919), 연합국과 독일 체결, 독일에 군비 축소·막대한 배상금(200억 마르크)·자르강 탄광과 모든 해외 식민지 상실·전쟁 책임 부담 → 불평등한 조약"],
+[29,"대공황과 미국의 뉴딜 정책은?","대공황(1929): 세계적 경제 침체 / 뉴딜(루스벨트): 정부가 경제 활동에 적극 개입, 기업 생산량 조절, 대규모 공공사업으로 일자리 제공"],
+[30,"전체주의 국가의 특징과 대표 인물은?","국가 전체 이익 최우선, 개인 자유 억압·희생 강요, 힘의 논리로 군비 확장·대외 침략 정당화 / 이탈리아(무솔리니, 파시스트당)·독일(히틀러, 나치스)·일본(군부, 군국주의)"],
+[31,"2차 세계 대전을 정리하면?","1939 독소 불가침 조약 후 독일의 폴란드 공격 → 영국·프랑스 선전 포고 / 1941 독일의 소련 공격, 일본의 진주만 기습·미국 참전 / 스탈린그라드·노르망디 / 독일 항복(1945.5), 원폭·소련 참전, 일본 항복(1945.8), UN(1945.10)"]
+];
+const S=new Set([20,24]);
+const G=[[5,6,7,8,9],[27,28,31],[19,20],[10,11]];
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const all=()=>[...D.keys()];
+let seq=true,mode="quiz",fc={deck:all(),i:0,flip:false,marks:new Set(),only:false},qz=null;
+function vis(){return fc.only?fc.deck.filter(x=>fc.marks.has(x)):fc.deck}
+function newQuiz(idx){qz={order:seq?[...idx].sort((a,b)=>a-b):shuf(idx),k:0,score:0,picked:null,wrong:[],opts:null,shown:false}}
+function cardView(){
+ const v=vis();
+ if(!v.length)return '<p class="empty">표시한 카드가 없어요. ⭐로 헷갈리는 카드를 표시해 보세요.</p><button class="btn wide" data-a="only">전체 보기</button>';
+ fc.i=Math.min(fc.i,v.length-1);
+ const k=v[fc.i],d=D[k];
+ return `<div class="meta"><span>${fc.i+1} / ${v.length}</span><span>${S.has(d[0])?"주관식":""}</span></div>
+<div class="card${fc.flip?" flip":""}" data-a="flip" role="button" tabindex="0"><div class="num">${d[0]}번</div><div class="txt">${fc.flip?d[2]:d[1]}</div><div class="hint">${fc.flip?"탭하면 질문으로":"탭하면 정답 보기"}</div></div>
+<div class="row"><button class="btn" data-a="prev">◀ 이전</button><button class="btn" data-a="next">다음 ▶</button></div>
+<div class="row"><button class="btn" data-a="shuf">🔀 섞기</button><button class="btn${fc.marks.has(k)?" on":""}" data-a="mark">⭐ 헷갈려요</button><button class="btn${fc.only?" on":""}" data-a="only">⭐만 보기</button></div>`;
+}
+function quizView(){
+ if(!qz)newQuiz(all());
+ const n=qz.order.length;
+ if(qz.k>=n)return `<div class="res"><div class="big">${qz.score} / ${n}</div><p>${qz.wrong.length?"틀린 문제 "+qz.wrong.length+"개를 다시 풀어 볼까요?":"모두 맞혔어요!"}</p></div>
+${qz.wrong.length?'<button class="btn wide" data-a="again" style="margin-bottom:8px">틀린 문제만 다시</button>':""}<button class="btn wide" data-a="restart">처음부터 다시</button>`;
+ const k=qz.order[qz.k],d=D[k],sub=S.has(d[0]);
+ let body="";
+ if(sub){
+  body=qz.shown?`<div class="ans">${d[2]}</div><p class="meta">내 답과 비교해 스스로 채점해 보세요.</p><div class="row"><button class="btn" data-a="self1">맞혔어요</button><button class="btn" data-a="self0">틀렸어요</button></div>`:'<button class="btn wide" data-a="show">모범 답안 보기</button>';
+ }else{
+  if(!qz.opts)qz.opts=shuf([k,...shuf(all().filter(x=>x!==k&&!G.some(g=>g.includes(D[k][0])&&g.includes(D[x][0])))).slice(0,4)]);
+  const p=qz.picked;
+  body=qz.opts.map(x=>`<button class="opt${p!=null?(x===k?" ok":x===p?" no":""):""}" data-a="pick" data-k="${x}"${p!=null?" disabled":""}>${D[x][2]}</button>`).join("");
+  if(p!=null)body+=`<div class="fb ${p===k?"ok":"no"}">${p===k?"정답!":"아쉬워요. 초록색이 정답이에요."}</div><button class="btn wide" data-a="next">${qz.k+1<n?"다음 문제 ▶":"결과 보기"}</button>`;
+ }
+ return `<div class="meta"><span>${qz.k+1} / ${n}</span><span>맞힌 수 ${qz.score}</span></div><div class="q">${d[0]}번. ${d[1]}</div>${body}`;
+}
+function render(){
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.m===mode));
+ $("#app").innerHTML=mode==="card"?cardView():`<div class="row"><button class="btn on" data-a="ord">${seq?"1번부터 순서대로":"무작위 순서"} · 바꾸기</button></div>`+quizView();
+}
+function qNext(ok){const k=qz.order[qz.k];if(ok)qz.score++;else qz.wrong.push(k);qz.k++;qz.picked=null;qz.opts=null;qz.shown=false}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-a],[data-m]");
+ if(!t)return;
+ if(t.dataset.m){mode=t.dataset.m;render();return}
+ const a=t.dataset.a,v=vis();
+ if(mode==="card"){
+  if(a==="flip")fc.flip=!fc.flip;
+  else if(a==="next"){fc.i=(fc.i+1)%v.length;fc.flip=false}
+  else if(a==="prev"){fc.i=(fc.i-1+v.length)%v.length;fc.flip=false}
+  else if(a==="shuf"){fc.deck=shuf(all());fc.i=0;fc.flip=false}
+  else if(a==="mark"){const k=v[fc.i];fc.marks.has(k)?fc.marks.delete(k):fc.marks.add(k)}
+  else if(a==="only"){fc.only=!fc.only;fc.i=0;fc.flip=false}
+ }else{
+  if(a==="pick"&&qz.picked==null){qz.picked=+t.dataset.k}
+  else if(a==="next"&&qz.picked!=null)qNext(qz.picked===qz.order[qz.k]);
+  else if(a==="show")qz.shown=true;
+  else if(a==="self1")qNext(true);
+  else if(a==="self0")qNext(false);
+  else if(a==="again")newQuiz(qz.wrong);
+  else if(a==="restart")qz=null;
+  else if(a==="ord"){seq=!seq;qz=null}
+ }
+ render();
+});
+render();
+</script>
+</body>
+</html>
